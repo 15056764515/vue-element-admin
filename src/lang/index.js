@@ -9,6 +9,7 @@ import enLocale from './en'
 import zhLocale from './zh'
 import esLocale from './es'
 import jaLocale from './ja'
+import svLocale from './sv'
 
 Vue.use(VueI18n)
 
@@ -28,6 +29,10 @@ const messages = {
   ja: {
     ...jaLocale,
     ...elementJaLocale
+  },
+  sv: {
+    ...svLocale,
+    ...elementEnLocale // Use English Element UI as fallback since Element UI might not have Swedish
   }
 }
 export function getLanguage() {
@@ -46,7 +51,7 @@ export function getLanguage() {
 }
 const i18n = new VueI18n({
   // set locale
-  // options: en | zh | es
+  // options: en | zh | es | ja | sv
   locale: getLanguage(),
   // set locale messages
   messages
